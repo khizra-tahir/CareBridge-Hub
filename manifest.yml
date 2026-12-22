@@ -1,0 +1,39 @@
+modules:
+  jira:issuePanel:
+    - key: carebridge-hub-hello-world-panel
+      resource: main
+      resolver:
+        function: resolver
+      viewportSize: medium
+      title: CareBridge-Hub
+      icon: https://developer.atlassian.com/platform/forge/images/issue-panel-icon.svg     
+  jira:globalPage:
+    - key: carebridge-hub-page
+      resource: main
+      title: CareBridge Hub
+      layout: blank
+      resolver:
+        function: resolver  
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: static/hello-world/build
+permissions:
+  scopes:
+    - read:jira-work
+  content:
+    scripts:
+      - 'sha256-evMnIhhA4wEGEbtocEefjtDjUiZxR9iyK7ZMXBsFsNo='
+    styles:
+      - 'unsafe-inline'
+  external:
+    fonts:
+      - 'https://fonts.gstatic.com'
+app:
+  runtime:
+    name: nodejs26.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/1df84ff2-0b2e-4198-95b9-3591dead4f9c
